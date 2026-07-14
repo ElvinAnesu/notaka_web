@@ -17,7 +17,6 @@ export default async function DashboardPage() {
   return (
     <AppShell
       title="Dashboard"
-      subtitle="Live analytics and operational summaries for administrators and analysts."
       actions={<DashboardUserMenu />}
     >
       <div className="space-y-6">

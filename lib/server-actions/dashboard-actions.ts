@@ -76,7 +76,7 @@ function getWeekdayLabel(date: Date) {
 
 async function fetchSurveyOverviewRows() {
   const { data, error } = await supabaseServer
-    .from("surveys")
+    .from("survey_responses")
     .select("created_at, completed_at, isdraft, sync_status");
 
   if (error) {
@@ -88,7 +88,7 @@ async function fetchSurveyOverviewRows() {
 
 async function fetchSurveyBioRows() {
   const { data, error } = await supabaseServer
-    .from("survey_bio")
+    .from("survey_response_bio")
     .select("date_of_birth, gender:genders(name)");
 
   if (error) {
@@ -99,16 +99,21 @@ async function fetchSurveyBioRows() {
 }
 
 export async function getDashboardCards(): Promise<DashboardCard[]> {
-  const [{ data: overviewData, error: overviewError, count: surveysCount }, { data: profileData, error: profileError, count: agentsCount }] =
-    await Promise.all([
-      supabaseServer
-        .from("surveys")
-        .select("created_at, completed_at, isdraft, sync_status", { count: "exact" }),
-      supabaseServer
-        .from("profile")
-        .select("id", { count: "exact" })
-        .eq("role", "agent")
-    ]);
+  const [
+    { error: parentSurveysError, count: parentSurveysCount },
+    { data: overviewData, error: overviewError, count: responsesCount },
+    { data: profileData, error: profileError, count: agentsCount }
+  ] = await Promise.all([
+    supabaseServer.from("surveys").select("id", { count: "exact", head: true }),
+    supabaseServer
+      .from("survey_responses")
+      .select("created_at, completed_at, isdraft, sync_status", { count: "exact" }),
+    supabaseServer.from("profile").select("id", { count: "exact" }).eq("role", "agent")
+  ]);
+
+  if (parentSurveysError) {
+    throw new Error(parentSurveysError.message);
+  }
 
   if (overviewError) {
     throw new Error(overviewError.message);
@@ -119,20 +124,23 @@ export async function getDashboardCards(): Promise<DashboardCard[]> {
   }
 
   const surveyRows = (overviewData ?? []) as SurveyOverviewRow[];
-  const totalSurveys = surveysCount ?? surveyRows.length;
-  const completedSurveys = surveyRows.filter((row) => Boolean(row.completed_at)).length;
-  const draftSurveys = surveyRows.filter((row) => row.isdraft === true).length;
+  const totalParentSurveys = parentSurveysCount ?? 0;
+  const totalResponses = responsesCount ?? surveyRows.length;
+  const submittedResponses = surveyRows.filter((row) => row.isdraft === false).length;
+  const completedResponses = surveyRows.filter((row) => Boolean(row.completed_at)).length;
+  const draftResponses = surveyRows.filter((row) => row.isdraft === true).length;
   const activeEnumerations = surveyRows.filter((row) => {
     const status = row.sync_status ?? "";
     return row.isdraft === true || status === "pending" || status === "syncing";
   }).length;
-  const completionRate = totalSurveys > 0 ? Math.round((completedSurveys / totalSurveys) * 100) : 0;
+  const completionRate =
+    totalResponses > 0 ? Math.round((completedResponses / totalResponses) * 100) : 0;
 
   return [
     {
-      label: "Total surveys submitted",
-      value: String(totalSurveys),
-      delta: `${completedSurveys} completed surveys`
+      label: "Total surveys created",
+      value: String(totalParentSurveys),
+      delta: `${submittedResponses} responses submitted`
     },
     {
       label: "Total agents",
@@ -142,7 +150,7 @@ export async function getDashboardCards(): Promise<DashboardCard[]> {
     {
       label: "Response rate",
       value: `${completionRate}%`,
-      delta: `${draftSurveys} drafts`
+      delta: `${draftResponses} drafts`
     },
     {
       label: "Active enumerations",

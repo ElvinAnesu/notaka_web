@@ -2,8 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { AppShell, Button, Card, ConfirmDialog, DataTable, Pagination, Pill, SectionHeading, TableFrame } from "@/components/ui";
-import { deleteSurvey, getAllSurveys, type SurveyRow } from "@/lib/server-actions/survey-actions";
+import { AppShell, Button, Card, ConfirmDialog, DataTable, Pagination, SectionHeading, TableFrame } from "@/components/ui";
+import {
+  deleteParentSurvey,
+  getAllParentSurveys,
+  type ParentSurveyRow
+} from "@/lib/server-actions/survey-actions";
 import { formatDate } from "@/lib/utility-functions";
 
 const pageSize = 10;
@@ -12,7 +16,7 @@ export default function SurveysPage() {
   const router = useRouter();
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
-  const [surveys, setSurveys] = useState<SurveyRow[]>([]);
+  const [surveys, setSurveys] = useState<ParentSurveyRow[]>([]);
   const [totalCount, setTotalCount] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
@@ -28,7 +32,7 @@ export default function SurveysPage() {
       setError("");
 
       try {
-        const result = await getAllSurveys({
+        const result = await getAllParentSurveys({
           search,
           page,
           pageSize
@@ -74,7 +78,7 @@ export default function SurveysPage() {
 
     try {
       for (const id of deleteTargetIds) {
-        await deleteSurvey(id);
+        await deleteParentSurvey(id);
       }
       setRefreshIndex((current) => current + 1);
     } finally {
@@ -85,36 +89,35 @@ export default function SurveysPage() {
 
   const columns = [
     {
-      header: "Participant",
-      render: (row: SurveyRow) => <div className="font-medium text-slate-900">{row.participant_name ?? "-"}</div>
+      header: "Name",
+      render: (row: ParentSurveyRow) => <div className="font-medium text-slate-900">{row.name}</div>
     },
     {
-      header: "Gender",
-      render: (row: SurveyRow) => <div>{row.participant_gender ?? "-"}</div>
+      header: "Location",
+      render: (row: ParentSurveyRow) => <div>{row.location}</div>
     },
     {
-      header: "Age",
-      render: (row: SurveyRow) => <div>{row.participant_age ?? "-"}</div>
+      header: "Created by",
+      render: (row: ParentSurveyRow) => <div>{row.creator_name ?? row.created_by}</div>
     },
     {
-      header: "Agent",
-      render: (row: SurveyRow) => <div>{row.agent_name ?? row.agent_id ?? "-"}</div>
+      header: "Responses",
+      render: (row: ParentSurveyRow) => <div>{row.response_count}</div>
     },
     {
-      header: "Submitted at",
-      render: (row: SurveyRow) => <div>{row.created_at ? formatDate(row.created_at) : "-"}</div>
+      header: "Created at",
+      render: (row: ParentSurveyRow) => <div>{row.created_at ? formatDate(row.created_at) : "-"}</div>
     }
   ];
 
   return (
     <AppShell
       title="Surveys"
-      subtitle="Searchable and paginated survey records from Supabase."
     >
       <div className="space-y-6">
         <Card>
           <div className="flex items-start justify-between gap-4">
-            <SectionHeading title="Survey list" subtitle="Default page size is 10, matching the documented rule." />
+            <SectionHeading title="Survey list" subtitle="Open a survey to view its responses." />
             <Button variant="outline" onClick={() => setRefreshIndex((current) => current + 1)}>
               Refresh
             </Button>
@@ -144,7 +147,7 @@ export default function SurveysPage() {
                 ]}
                 getRowActions={(row) => [
                   {
-                    label: "View",
+                    label: "View responses",
                     onSelect: () => router.push(`/surveys/${encodeURIComponent(row.id)}`)
                   },
                   {
@@ -172,7 +175,7 @@ export default function SurveysPage() {
           }
         }}
         title="Delete survey"
-        description="This action will permanently remove the selected survey record(s)."
+        description="This action will permanently remove the selected survey and all linked responses."
         confirmLabel="Delete"
         tone="danger"
         onConfirm={() => {

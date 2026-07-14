@@ -334,14 +334,13 @@ export default function EnumeratorsPage() {
   return (
     <AppShell
       title="Enumerators"
-      subtitle="Agents loaded from the profile table."
       actions={<Button onClick={openCreateDialog}>Create agent</Button>}
     >
       <Toast open={toastOpen} message={toastMessage} tone={toastTone} onClose={() => setToastOpen(false)} />
       <div className="space-y-6">
         {dialogMode ? (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 px-4 py-8">
-            <div className="w-full max-w-2xl rounded-3xl bg-white p-6 shadow-2xl">
+            <div className="w-full max-w-2xl bg-white p-6 shadow-2xl">
               <div className="flex items-start justify-between gap-4 border-b border-slate-200 pb-4">
                 <div>
                   <div className="text-xl font-semibold text-slate-900">
@@ -351,7 +350,7 @@ export default function EnumeratorsPage() {
                 <button
                   type="button"
                   onClick={closeDialog}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 text-slate-500 transition hover:bg-slate-50"
+                  className="inline-flex h-9 w-9 items-center justify-center border border-slate-200 text-slate-500 transition hover:bg-slate-50"
                   aria-label="Close dialog"
                 >
                   ×
@@ -391,7 +390,7 @@ export default function EnumeratorsPage() {
                       type="button"
                       onClick={() => setShowPassword((current) => !current)}
                       aria-label={showPassword ? "Hide password" : "Show password"}
-                      className="absolute right-3 top-1/2 inline-flex -translate-y-1/2 items-center justify-center rounded-lg p-1 text-slate-500 transition hover:bg-slate-100 hover:text-slate-700"
+                      className="absolute right-3 top-1/2 inline-flex -translate-y-1/2 items-center justify-center p-1 text-slate-500 transition hover:bg-slate-100 hover:text-slate-700"
                     >
                       {showPassword ? (
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" className="h-5 w-5">
@@ -470,7 +469,7 @@ export default function EnumeratorsPage() {
 
         {resetDialogOpen ? (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 px-4 py-8">
-            <div className="w-full max-w-xl rounded-3xl bg-white p-6 shadow-2xl">
+            <div className="w-full max-w-xl bg-white p-6 shadow-2xl">
               <div className="flex items-start justify-between gap-4 border-b border-slate-200 pb-4">
                 <div>
                   <div className="text-xl font-semibold text-slate-900">Reset password</div>
@@ -478,7 +477,7 @@ export default function EnumeratorsPage() {
                 <button
                   type="button"
                   onClick={closeResetDialog}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 text-slate-500 transition hover:bg-slate-50"
+                  className="inline-flex h-9 w-9 items-center justify-center border border-slate-200 text-slate-500 transition hover:bg-slate-50"
                   aria-label="Close dialog"
                 >
                   ×
@@ -497,7 +496,7 @@ export default function EnumeratorsPage() {
                     type="button"
                     onClick={() => setShowResetPassword((current) => !current)}
                     aria-label={showResetPassword ? "Hide password" : "Show password"}
-                    className="absolute right-3 top-1/2 inline-flex -translate-y-1/2 items-center justify-center rounded-lg p-1 text-slate-500 transition hover:bg-slate-100 hover:text-slate-700"
+                    className="absolute right-3 top-1/2 inline-flex -translate-y-1/2 items-center justify-center p-1 text-slate-500 transition hover:bg-slate-100 hover:text-slate-700"
                   >
                     {showResetPassword ? (
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" className="h-5 w-5">
@@ -525,7 +524,7 @@ export default function EnumeratorsPage() {
                     type="button"
                     onClick={() => setShowResetConfirmPassword((current) => !current)}
                     aria-label={showResetConfirmPassword ? "Hide password" : "Show password"}
-                    className="absolute right-3 top-1/2 inline-flex -translate-y-1/2 items-center justify-center rounded-lg p-1 text-slate-500 transition hover:bg-slate-100 hover:text-slate-700"
+                    className="absolute right-3 top-1/2 inline-flex -translate-y-1/2 items-center justify-center p-1 text-slate-500 transition hover:bg-slate-100 hover:text-slate-700"
                   >
                     {showResetConfirmPassword ? (
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" className="h-5 w-5">

@@ -5,7 +5,7 @@ export function DonutPreview({ points }: { points: Array<{ label: string; value:
   let current = 0;
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5">
+    <div className="border border-slate-200 bg-white p-5">
       <div className="mb-4 text-sm font-semibold text-slate-700">Distribution</div>
       <div className="flex items-center gap-6">
         <div

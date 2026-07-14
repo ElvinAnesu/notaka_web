@@ -3,7 +3,7 @@ import { AppShell, Button, Card, SectionHeading } from "@/components/ui";
 
 export default function NotFoundPage() {
   return (
-    <AppShell title="Page not found" subtitle="The page you&apos;re looking for does not exist.">
+    <AppShell title="Page not found">
       <div className="space-y-6">
         <Card>
           <SectionHeading title="404" subtitle="This route could not be found in the mock dashboard." />

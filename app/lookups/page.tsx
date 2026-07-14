@@ -20,7 +20,7 @@ export default function LookupsPage() {
               <Link
                 key={tableName}
                 href={`/lookups/${encodeURIComponent(tableName)}`}
-                className="rounded-2xl border border-slate-200 bg-slate-50 p-4 transition hover:border-[#0D2131]"
+                className="border border-slate-200 bg-slate-50 p-4 transition hover:border-[#0D2131]"
               >
                 <div className="font-semibold text-slate-900">{formatLookupLabel(tableName)}</div>
                 <div className="mt-2 text-sm text-slate-500">Manage {formatLookupLabel(tableName).toLowerCase()} values.</div>

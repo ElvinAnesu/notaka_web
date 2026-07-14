@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
 
 export function Card({ children }: { children: ReactNode }) {
-  return <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-soft">{children}</div>;
+  return <div className="border border-slate-200 bg-white p-5 shadow-soft">{children}</div>;
 }
 
 export function AuthCard({ title, subtitle, children }: { title: string; subtitle: string; children: ReactNode }) {
@@ -39,7 +39,7 @@ export function SectionHeading({ title, subtitle }: { title: string; subtitle?: 
 
 export function EmptyState({ title, description }: { title: string; description: string }) {
   return (
-    <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center">
+    <div className="border border-dashed border-slate-300 bg-slate-50 p-8 text-center">
       <div className="text-base font-semibold text-slate-900">{title}</div>
       <div className="mt-2 text-sm text-slate-500">{description}</div>
     </div>

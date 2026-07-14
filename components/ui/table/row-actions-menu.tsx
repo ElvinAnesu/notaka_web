@@ -70,7 +70,7 @@ export function RowActionsMenu({ open, onToggle, onClose, items }: RowActionsMen
     ? createPortal(
         <div
           ref={menuRef}
-          className="fixed z-[9999] rounded-2xl border border-slate-200 bg-white p-2 shadow-lg"
+          className="fixed z-[9999] border border-slate-200 bg-white p-2 shadow-lg"
           style={{ top: menuStyle.top, left: menuStyle.left, width: menuStyle.width }}
         >
           {items.map((item) => (
@@ -82,7 +82,7 @@ export function RowActionsMenu({ open, onToggle, onClose, items }: RowActionsMen
                 item.onSelect();
                 onClose();
               }}
-              className={`flex w-full items-center rounded-xl px-3 py-2 text-left text-sm transition ${
+              className={`flex w-full items-center px-3 py-2 text-left text-sm transition ${
                 item.tone === "danger"
                   ? "text-rose-600 hover:bg-rose-50"
                   : "text-slate-700 hover:bg-slate-100"
@@ -105,7 +105,7 @@ export function RowActionsMenu({ open, onToggle, onClose, items }: RowActionsMen
         aria-label="Open row actions"
         aria-haspopup="menu"
         aria-expanded={open}
-        className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 transition hover:border-slate-300 hover:bg-slate-50"
+        className="inline-flex h-7 w-7 items-center justify-center border border-slate-200 bg-white text-slate-500 transition hover:border-slate-300 hover:bg-slate-50"
       >
         <svg
           viewBox="0 0 24 24"

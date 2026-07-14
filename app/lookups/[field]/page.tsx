@@ -117,7 +117,7 @@ export default function LookupDetailsPage({ params }: LookupDetailsPageProps) {
 
   if (!isValidTable) {
     return (
-      <AppShell title="Lookup details" subtitle="The selected lookup table could not be found.">
+      <AppShell title="Lookup details">
         <Card>
           <div className="text-sm text-slate-600">Unknown lookup table.</div>
         </Card>
@@ -265,7 +265,6 @@ export default function LookupDetailsPage({ params }: LookupDetailsPageProps) {
   return (
     <AppShell
       title={formatLookupLabel(tableName)}
-      subtitle={`Manage ${formatLookupLabel(tableName).toLowerCase()} values.`}
       actions={
         <div className="flex flex-wrap items-center gap-2">
           <Button variant="outline" onClick={() => router.push("/lookups")}>
@@ -335,7 +334,7 @@ export default function LookupDetailsPage({ params }: LookupDetailsPageProps) {
 
       {showCreate ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 px-4 py-8">
-          <div className="w-full max-w-xl rounded-3xl bg-white p-6 shadow-2xl">
+          <div className="w-full max-w-xl bg-white p-6 shadow-2xl">
             <div className="flex items-start justify-between gap-4 border-b border-slate-200 pb-4">
               <div>
                 <div className="text-xl font-semibold text-slate-900">Add lookup value</div>
@@ -343,7 +342,7 @@ export default function LookupDetailsPage({ params }: LookupDetailsPageProps) {
               <button
                 type="button"
                 onClick={closeCreatePanel}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 text-slate-500 transition hover:bg-slate-50"
+                className="inline-flex h-9 w-9 items-center justify-center border border-slate-200 text-slate-500 transition hover:bg-slate-50"
                 aria-label="Close dialog"
               >
                 ×
@@ -370,7 +369,7 @@ export default function LookupDetailsPage({ params }: LookupDetailsPageProps) {
 
       {editTarget ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 px-4 py-8">
-          <div className="w-full max-w-xl rounded-3xl bg-white p-6 shadow-2xl">
+          <div className="w-full max-w-xl bg-white p-6 shadow-2xl">
             <div className="flex items-start justify-between gap-4 border-b border-slate-200 pb-4">
               <div>
                 <div className="text-xl font-semibold text-slate-900">Edit lookup value</div>
@@ -378,7 +377,7 @@ export default function LookupDetailsPage({ params }: LookupDetailsPageProps) {
               <button
                 type="button"
                 onClick={closeEditDialog}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 text-slate-500 transition hover:bg-slate-50"
+                className="inline-flex h-9 w-9 items-center justify-center border border-slate-200 text-slate-500 transition hover:bg-slate-50"
                 aria-label="Close dialog"
               >
                 ×

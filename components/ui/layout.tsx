@@ -6,7 +6,6 @@ import { ReactNode } from "react";
 
 type AppShellProps = {
   title: string;
-  subtitle?: string;
   actions?: ReactNode;
   children: ReactNode;
 };
@@ -14,13 +13,14 @@ type AppShellProps = {
 const navItems = [
   ["/dashboard", "Dashboard"],
   ["/surveys", "Surveys"],
+  ["/dataset", "Dataset"],
   ["/enumerators", "Enumerators"],
   ["/lookups", "Lookups"],
   ["/notifications", "Notifications"],
   ["/users", "Users"]
 ];
 
-export function AppShell({ title, subtitle, actions, children }: AppShellProps) {
+export function AppShell({ title, actions, children }: AppShellProps) {
   const pathname = usePathname();
 
   return (
@@ -39,8 +39,8 @@ export function AppShell({ title, subtitle, actions, children }: AppShellProps) 
                   <Link
                     key={href}
                     href={href}
-                    className={`block rounded-xl px-4 py-3 text-sm font-medium transition ${
-                      active ? "bg-[#D1F43b] text-[#0D2131]" : "text-slate-200 hover:bg-white/10"
+                    className={`block px-4 py-3 text-sm font-medium transition ${
+                      active ? "bg-[#D1F43b] !text-[#163e80]" : "text-slate-200 hover:bg-white/10"
                     }`}
                   >
                     {label}
@@ -51,17 +51,16 @@ export function AppShell({ title, subtitle, actions, children }: AppShellProps) 
           </div>
         </aside>
 
-        <main className="flex min-h-screen flex-col">
-          <header className="border-b border-slate-200 bg-white px-6 py-5">
-            <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <main className="flex min-h-screen min-w-0 flex-col overflow-x-hidden">
+          <header className="border-b border-slate-200 bg-white px-6 py-3">
+            <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
               <div>
-                <h1 className="text-2xl font-semibold text-slate-900">{title}</h1>
-                {subtitle ? <p className="mt-1 text-sm text-slate-500">{subtitle}</p> : null}
+                <h1 className="text-xl font-semibold text-slate-900">{title}</h1>
               </div>
               {actions ? <div className="flex flex-wrap gap-3">{actions}</div> : null}
             </div>
           </header>
-          <div className="flex-1 p-6">{children}</div>
+          <div className="min-w-0 flex-1 p-6">{children}</div>
         </main>
       </div>
     </div>

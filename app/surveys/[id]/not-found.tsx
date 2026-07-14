@@ -3,7 +3,7 @@ import { AppShell, Button, Card, SectionHeading } from "@/components/ui";
 
 export default function SurveyNotFoundPage() {
   return (
-    <AppShell title="Survey details" subtitle="The requested survey could not be found.">
+    <AppShell title="Survey details">
       <div className="space-y-6">
         <Card>
           <SectionHeading title="Survey not found" subtitle="The survey record may have been removed or the URL is incorrect." />

@@ -64,13 +64,13 @@ export function DashboardUserMenu() {
         </button>
 
         {open ? (
-          <div className="absolute right-0 z-20 mt-3 w-40 rounded-2xl border border-slate-200 bg-white p-2 shadow-lg">
+          <div className="absolute right-0 z-20 mt-3 w-40 border border-slate-200 bg-white p-2 shadow-lg">
             <button
               type="button"
               onClick={() => {
                 void handleLogout();
               }}
-              className="flex w-full items-center rounded-xl px-3 py-2 text-left text-sm font-medium text-slate-700 transition hover:bg-slate-100"
+              className="flex w-full items-center px-3 py-2 text-left text-sm font-medium text-slate-700 transition hover:bg-slate-100"
             >
               Logout
             </button>

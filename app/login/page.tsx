@@ -125,7 +125,7 @@ export default function LoginPage() {
         </section>
 
         <section className="flex items-center justify-center px-6 py-10 sm:px-10 lg:px-12">
-          <div className="w-full max-w-lg rounded-[2rem] border border-slate-200 bg-white/80 p-6 shadow-[0_20px_70px_rgba(15,23,42,0.08)] backdrop-blur-sm sm:p-8 lg:p-10">
+          <div className="w-full max-w-lg border border-slate-200 bg-white/80 p-6 shadow-[0_20px_70px_rgba(15,23,42,0.08)] backdrop-blur-sm sm:p-8 lg:p-10">
             <div className="mb-8 text-center">
               <h1 className="text-3xl font-semibold tracking-tight text-slate-800">Sign in</h1>
               <p className="mt-2 text-sm text-slate-500">
@@ -147,7 +147,7 @@ export default function LoginPage() {
                     type={showPassword ? "text" : "password"}
                     onChange={(event) => setPassword(event.target.value)}
                     placeholder="Password"
-                    className="w-full rounded-xl border border-slate-300 bg-white px-4 py-2 pr-12 text-sm outline-none ring-0 transition focus:border-[#0D2131]"
+                    className="w-full border border-slate-300 bg-white px-4 py-2 pr-12 text-sm outline-none ring-0 transition focus:border-[#0D2131]"
                   />
                   <button
                     type="button"

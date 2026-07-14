@@ -6,12 +6,12 @@ export function BarChart({ points }: { points: Array<{ label: string; value: num
   const max = useMemo(() => Math.max(...points.map((point) => point.value), 1), [points]);
 
   return (
-    <div className="flex items-end gap-3 rounded-2xl border border-slate-200 bg-white p-5">
+    <div className="flex items-end gap-3 border border-slate-200 bg-white p-5">
       {points.map((point) => (
         <div key={point.label} className="flex flex-1 flex-col items-center gap-2">
-          <div className="flex h-44 w-full items-end justify-center rounded-xl bg-slate-50 px-2 py-3">
+          <div className="flex h-44 w-full items-end justify-center bg-slate-50 px-2 py-3">
             <div
-              className="w-full rounded-t-xl bg-[#0D2131]"
+              className="w-full bg-[#0D2131]"
               style={{ height: `${Math.max((point.value / max) * 100, 8)}%` }}
             />
           </div>

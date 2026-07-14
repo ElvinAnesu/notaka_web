@@ -26,8 +26,8 @@ export function LineChart({
   );
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5">
-      <div className="rounded-2xl bg-slate-50 p-4">
+    <div className="border border-slate-200 bg-white p-5">
+      <div className="bg-slate-50 p-4">
         <svg
           viewBox={`0 0 ${chartWidth} ${chartHeight}`}
           className="block h-72 w-full"
@@ -85,7 +85,7 @@ export function LineChart({
 
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         {series.map((item) => (
-          <div key={item.label} className="flex items-center gap-3 rounded-xl bg-slate-50 px-3 py-2 text-sm text-slate-600">
+          <div key={item.label} className="flex items-center gap-3 bg-slate-50 px-3 py-2 text-sm text-slate-600">
             <span className="h-3 w-3 rounded-full" style={{ backgroundColor: item.color }} />
             <span className="flex-1">{item.label}</span>
           </div>

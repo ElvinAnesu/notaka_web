@@ -19,7 +19,7 @@ export function GaugePreview({
   const secondPercent = segments[1]?.percent ?? 0;
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-4">
+    <div className="border border-slate-200 bg-white p-4">
       <div className="mb-4 text-sm font-semibold text-slate-700">{title}</div>
       <div className="flex flex-col gap-4">
         <div className="mx-auto w-full max-w-xs">
@@ -57,7 +57,7 @@ export function GaugePreview({
         <div className="grid gap-3 text-sm text-slate-600 sm:grid-cols-2">
           {points.map((point, index) => {
             return (
-              <div key={point.label} className="flex items-center gap-3 rounded-xl bg-slate-50 px-3 py-2">
+              <div key={point.label} className="flex items-center gap-3 bg-slate-50 px-3 py-2">
                 <span className="h-3 w-3 rounded-full" style={{ backgroundColor: palette[index % palette.length] }} />
                 <span className="flex-1">
                   {point.label}: {point.value}

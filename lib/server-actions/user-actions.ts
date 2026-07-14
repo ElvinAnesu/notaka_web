@@ -283,7 +283,7 @@ export async function deleteUser(userIds: UserIdInput) {
   }
 
   const { data: surveyRows, error: surveyError } = await supabaseServer
-    .from("surveys")
+    .from("survey_responses")
     .select("agent_id")
     .in("agent_id", normalizedUserIds);
 

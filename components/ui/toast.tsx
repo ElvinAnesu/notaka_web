@@ -38,7 +38,7 @@ export function Toast({
 
   return (
     <div className="fixed right-6 top-6 z-[10000] w-full max-w-sm">
-      <div className={`rounded-2xl border px-4 py-3 shadow-lg ${styles}`} role="status" aria-live="polite">
+      <div className={`border px-4 py-3 shadow-lg ${styles}`} role="status" aria-live="polite">
         <div className="flex items-start justify-between gap-3">
           <div className="text-sm font-medium">{message}</div>
           <button type="button" onClick={onClose} className="text-sm font-semibold opacity-70 transition hover:opacity-100">
